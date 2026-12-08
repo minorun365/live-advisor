@@ -38,7 +38,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem.button?.toolTip = "助言さん"
         Publishers.CombineLatest(engine.$phase, engine.$hasUnread)
             .sink { [weak self] phase, unread in
-                let state = AdvisorPolicy.menuBarState(isRunning: phase == .running, hasUnread: unread)
+                let state = AdvisorPolicy.menuBarState(isRunning: phase == .running, meetingEnded: phase == .finished, hasUnread: unread)
                 let image = NSImage(named: state.imageName)
                 image?.isTemplate = state.isTemplate
                 self?.statusItem.button?.image = image

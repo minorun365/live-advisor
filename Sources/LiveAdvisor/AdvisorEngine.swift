@@ -165,6 +165,7 @@ final class AdvisorEngine: ObservableObject {
         ticker?.invalidate()
         ticker = nil
         phase = .finished
+        hasUnread = false
         save()
         writeSummary()
         UsageLog.writePanel(opens: panelOpens, empty: emptyOpens, shownCards: AdvisorPolicy.feed(cards).count)
@@ -549,7 +550,7 @@ final class AdvisorEngine: ObservableObject {
         card.state = .done
         card.finishedAt = Date()
         cards.insert(card, at: 0)
-        if !panelVisible { hasUnread = true }
+        if !panelVisible, phase != .finished { hasUnread = true }
     }
 
     private static let historyAttemptLimit = 3
@@ -809,7 +810,7 @@ final class AdvisorEngine: ObservableObject {
             $0.failure = failure
             $0.finishedAt = Date()
         }
-        if failure == nil, !panelVisible {
+        if failure == nil, !panelVisible, phase != .finished {
             hasUnread = true
         }
     }

@@ -265,10 +265,10 @@ struct AdvisorPolicySelfTest {
     }
 
     static func menuBar() throws {
-        try check(AdvisorPolicy.menuBarState(isRunning: false, hasUnread: false) == .idle, "動いていなければ待機中")
-        try check(AdvisorPolicy.menuBarState(isRunning: true, hasUnread: false) == .listening, "動いていれば会議中")
-        try check(AdvisorPolicy.menuBarState(isRunning: true, hasUnread: true) == .insight, "未読があれば会議中より優先")
-        try check(AdvisorPolicy.menuBarState(isRunning: false, hasUnread: true) == .insight, "会議の後でも未読があれば知らせる")
+        try check(AdvisorPolicy.menuBarState(isRunning: false, meetingEnded: false, hasUnread: false) == .idle, "動いていなければ待機中")
+        try check(AdvisorPolicy.menuBarState(isRunning: true, meetingEnded: false, hasUnread: false) == .listening, "動いていれば会議中")
+        try check(AdvisorPolicy.menuBarState(isRunning: true, meetingEnded: false, hasUnread: true) == .insight, "未読があれば会議中より優先")
+        try check(AdvisorPolicy.menuBarState(isRunning: false, meetingEnded: true, hasUnread: true) == .idle, "会議が終わったら未読があっても待機中に戻す")
         try check(AdvisorPolicy.MenuBarState.listening.isTemplate, "単色の状態はバーの明暗へ合わせる")
         try check(!AdvisorPolicy.MenuBarState.insight.isTemplate, "インサイトは色を保つ")
     }

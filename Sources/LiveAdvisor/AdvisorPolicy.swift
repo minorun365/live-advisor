@@ -19,7 +19,10 @@ struct AdvisorPolicy {
         var isTemplate: Bool { self != .insight }
     }
 
-    static func menuBarState(isRunning: Bool, hasUnread: Bool) -> MenuBarState {
+    /// Once the recording stops, the meeting is over and nothing is news any more, so the icon goes quiet.
+    /// Unread cards keep their dot inside the panel for looking back later.
+    static func menuBarState(isRunning: Bool, meetingEnded: Bool, hasUnread: Bool) -> MenuBarState {
+        if meetingEnded { return .idle }
         if hasUnread { return .insight }
         return isRunning ? .listening : .idle
     }
